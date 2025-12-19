@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --calc-body: #9ecdf5;
+  --display: #d8d7d7;
+  --border: #000;
+  --button-bg: #fff;
+  --operator: #e53935;
+  --accent: #7b2cbf;
+  --shadow: #000;
+  --text: #000;
+  --page-bg: #f7f9fb;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--page-bg);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.app {
+  width: min(500px, 95vw);
+  display: flex;
+  justify-content: center;
+}
+
+.calculator {
+  width: 380px;
+  padding: 28px 26px 32px;
+  background: #70abdf;
+  border: 4px solid var(--border);
+  border-radius: 32px;
+  box-shadow: 0 12px 0 var(--border);
+}
+
+.display {
+  height: 96px;
+  margin: 0 6px 22px;
+  padding: 16px 18px;
+  background: var(--display);
+  border: 4px solid var(--border);
+  border-radius: 18px;
+  color: var(--text);
+  font-size: 40px;
+  font-weight: 700;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  white-space: normal;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 6px 2px 2px;
+}
+
+.clear {
+  grid-column: span 2;
+}
+
+.backspace {
+  grid-column: span 2;
+}
+
+.key {
+  height: 64px;
+  border: 3px solid var(--border);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--shadow);
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 120ms ease;
+}
+
+.key.clear {
+  background: var(--operator);
+  color: #fff;
+}
+
+.key.backspace {
+  background: var(--operator);
+  color: #fff;
+}
+
+.key:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--shadow);
+  filter: brightness(1.01);
+}
+
+.key:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 var(--shadow);
+}
+
+.key:focus-visible {
+  outline: 3px solid #3c4ad0;
+  outline-offset: 3px;
+}
+
+.operator {
+  color: var(--operator);
+}
+
+.accent {
+  color: var(--accent);
+}
